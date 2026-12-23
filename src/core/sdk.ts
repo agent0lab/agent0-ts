@@ -825,7 +825,6 @@ export class SDK {
   private _transformEndpointLegacy(ep: Record<string, unknown>, rawData: Record<string, unknown>): Endpoint | null {
     const name = typeof ep.name === 'string' ? ep.name : '';
     const value = typeof ep.endpoint === 'string' ? ep.endpoint : '';
-    const version = typeof ep.version === 'string' ? ep.version : undefined;
 
     // Map endpoint names to types using case-insensitive lookup
     const nameLower = name.toLowerCase();
@@ -836,6 +835,7 @@ export class SDK {
       'did': EndpointType.DID,
       'agentwallet': EndpointType.WALLET,
       'wallet': EndpointType.WALLET,
+      'settlement': EndpointType.SETTLEMENT,
     };
 
     let type: string;
@@ -854,10 +854,18 @@ export class SDK {
       type = name; // Fallback to name as type
     }
 
+    // Preserve extra service fields (e.g. a settlement service's
+    // capabilities/chains/assets) in meta so they round-trip back into the
+    // registration file instead of being dropped on read.
+    const extra: Record<string, unknown> = { ...ep };
+    delete extra.name;
+    delete extra.endpoint;
+    const meta = Object.keys(extra).length > 0 ? extra : undefined;
+
     return {
       type: type as EndpointType,
       value,
-      meta: version ? { version } : undefined,
+      meta,
     } as Endpoint;
   }
 

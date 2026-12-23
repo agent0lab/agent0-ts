@@ -520,6 +520,41 @@ export class Agent {
   }
 
   /**
+   * Advertise a `settlement` service: this agent accepts conditional
+   * settlement (funds locked in a contract, released when the agreed
+   * conditions are true) instead of only direct payment.
+   *
+   * The endpoint should resolve to a machine-readable catalog of the
+   * settlement terms on offer (blocks, chains, assets, cost). Extra
+   * discovery fields (e.g. `capabilities`, `chains`, `assets`) can be
+   * passed via `meta`; they are emitted verbatim in the registration file
+   * and are ignorable by consumers that do not know them.
+   *
+   * See `examples/settlement-registration.json` for the registration file
+   * this produces and `examples/settlement-service.ts` for offline usage.
+   */
+  setSettlement(
+    endpoint: string,
+    version: string = 'v1',
+    meta?: Record<string, any>
+  ): this {
+    // Remove existing settlement endpoints
+    this.registrationFile.endpoints = this.registrationFile.endpoints.filter(
+      (ep) => ep.type !== EndpointType.SETTLEMENT
+    );
+
+    const settlementEndpoint: Endpoint = {
+      type: EndpointType.SETTLEMENT,
+      value: endpoint,
+      meta: { version, ...meta },
+    };
+    this.registrationFile.endpoints.push(settlementEndpoint);
+    this.registrationFile.updatedAt = Math.floor(Date.now() / 1000);
+
+    return this;
+  }
+
+  /**
    * Remove endpoint(s) with wildcard semantics (parity with Python SDK).
    *
    * - If no args are provided, removes all endpoints.
