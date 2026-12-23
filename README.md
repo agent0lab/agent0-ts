@@ -120,6 +120,13 @@ const agent = sdk.createAgent(
 await agent.setMCP('https://mcp.example.com/'); // Extracts tools, prompts, resources
 await agent.setA2A('https://a2a.example.com/agent-card.json'); // Extracts skills
 agent.setENS('myagent.eth');
+// Optionally advertise conditional settlement (escrowed, released on conditions)
+// instead of only direct payment. See examples/settlement-registration.json.
+// agent.setSettlement('https://api.timotheia.com/api/v1/blocks', 'v1', {
+//   capabilities: ['delivery_vs_payment', 'arbiter_escrow'],
+//   chains: ['base'],
+//   assets: ['usdc'],
+// });
 
 // Add OASF skills and domains (standardized taxonomies)
 agent.addSkill('data_engineering/data_transformation_pipeline', true);

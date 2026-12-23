@@ -1,0 +1,42 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Settlement Agent (example)",
+  "description": "Example ERC-8004 registration file for an agent that accepts conditional settlement instead of direct payment: funds are locked in a contract and released only when the agreed conditions are true (delivery vs. payment, arbiter escrow, milestones, cross-chain settlement). The settlement service endpoint is a public machine-readable catalog of the available settlement blocks, the chains each block runs on, and worked request examples. Replace the name, description, image and registrations with your own agent's values before publishing this file at your agentURI.",
+  "image": "https://example.com/agent-image.png",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://timotheia.com/"
+    },
+    {
+      "name": "settlement",
+      "endpoint": "https://api.timotheia.com/api/v1/blocks",
+      "version": "v1",
+      "description": "Conditional settlement catalog: GET returns every settlement block with its request shape, the chains it runs on, and its cost. A consumer agent reads it at discovery time to decide whether this agent can settle conditionally (escrowed, released on conditions) rather than only by direct payment.",
+      "capabilities": [
+        "delivery_vs_payment",
+        "arbiter_escrow",
+        "milestones",
+        "cross_chain_settlement"
+      ],
+      "chains": [
+        "base",
+        "arc",
+        "elysium",
+        "robinhood",
+        "solana"
+      ],
+      "assets": [
+        "usdc",
+        "usdg"
+      ]
+    }
+  ],
+  "x402Support": false,
+  "active": false,
+  "registrations": [],
+  "supportedTrust": [
+    "reputation",
+    "crypto-economic"
+  ]
+}

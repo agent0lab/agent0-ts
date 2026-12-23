@@ -12,6 +12,16 @@ export enum EndpointType {
   DID = 'DID',
   WALLET = 'wallet',
   OASF = 'OASF',
+  /**
+   * Conditional settlement: the agent accepts payment locked in a contract
+   * and released when agreed conditions are true, instead of (or in addition
+   * to) direct payment. The endpoint should resolve to a machine-readable
+   * catalog of the settlement terms on offer (blocks, chains, assets, cost),
+   * so a consumer agent can decide at discovery time. ERC-8004 service names
+   * are fully customizable; `settlement` documents this capability the same
+   * way `MCP`/`A2A` document how to talk to the agent.
+   */
+  SETTLEMENT = 'settlement',
 }
 
 /**
