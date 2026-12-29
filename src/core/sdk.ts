@@ -18,7 +18,11 @@ import { EndpointType, TrustModel } from '../models/enums.js';
 import { formatAgentId, parseAgentId } from '../utils/id-format.js';
 import { IPFS_GATEWAYS, TIMEOUTS } from '../utils/constants.js';
 import { decodeErc8004JsonDataUri, isErc8004JsonDataUri } from '../utils/data-uri.js';
-import type { ChainClient, EIP1193Provider as Eip1193Provider } from './chain-client.js';
+import type {
+  ChainClient,
+  EIP1193Provider as Eip1193Provider,
+  TransactionOptions,
+} from './chain-client.js';
 import { ViemChainClient } from './viem-chain-client.js';
 import { IPFSClient, type IPFSClientConfig } from './ipfs-client.js';
 import { SubgraphClient } from './subgraph-client.js';
@@ -556,13 +560,23 @@ export class SDK {
     tag1?: string,
     tag2?: string,
     endpoint?: string,
-    feedbackFile?: FeedbackFileInput
+    feedbackFile?: FeedbackFileInput,
+    txOptions?: TransactionOptions
   ): Promise<TransactionHandle<Feedback>> {
     // Update feedback manager with registries
     this._feedbackManager.setReputationRegistryAddress(this.reputationRegistryAddress());
     this._feedbackManager.setIdentityRegistryAddress(this.identityRegistryAddress());
 
-    return this._feedbackManager.giveFeedback(agentId, value, tag1, tag2, endpoint, feedbackFile);
+    return this._feedbackManager.giveFeedback(
+      agentId,
+      value,
+      tag1,
+      tag2,
+      endpoint,
+      feedbackFile,
+      undefined,
+      txOptions
+    );
   }
 
   /**

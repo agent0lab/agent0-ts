@@ -19,7 +19,7 @@ export type { ChainClient, TransactionOptions } from './core/chain-client.js';
 export { IPFSClient } from './core/ipfs-client.js';
 export type { IPFSClientConfig } from './core/ipfs-client.js';
 export { SubgraphClient } from './core/subgraph-client.js';
-export { FeedbackManager } from './core/feedback-manager.js';
+export { FeedbackManager, GIVE_FEEDBACK_GAS_LIMIT } from './core/feedback-manager.js';
 export { EndpointCrawler } from './core/endpoint-crawler.js';
 export type { McpCapabilities, A2aCapabilities } from './core/endpoint-crawler.js';
 export { AgentIndexer } from './core/indexer.js';
