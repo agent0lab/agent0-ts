@@ -20,9 +20,9 @@ import { decodeEventLog, type Hex } from 'viem';
 import { TransactionHandle } from './transaction-handle.js';
 
 // giveFeedback has multiple dynamic string parameters which can cause gas estimation
-// issues with some RPC providers. We set a conservative fixed gas limit to bypass
-// estimation and avoid wallet prompt hangs.
-const GIVE_FEEDBACK_GAS_LIMIT = 300_000n;
+// issues with some RPC providers. We set a conservative default gas limit with headroom
+// for chains like Monad mainnet (~318k gas) while allowing callers to override it.
+export const GIVE_FEEDBACK_GAS_LIMIT = 500_000n;
 
 /**
  * Manages feedback operations for the Agent0 SDK
@@ -105,7 +105,8 @@ export class FeedbackManager {
     tag2?: string,
     endpoint?: string,
     feedbackFile?: FeedbackFileInput,
-    idem?: IdemKey
+    idem?: IdemKey,
+    txOptions?: TransactionOptions
   ): Promise<TransactionHandle<Feedback>> {
     // Parse agent ID
     const { tokenId, chainId: agentChainId } = parseAgentId(agentId);
@@ -209,7 +210,10 @@ export class FeedbackManager {
 
     let txHash: string;
     try {
-      const txOptions: TransactionOptions = { gasLimit: GIVE_FEEDBACK_GAS_LIMIT };
+      const resolvedTxOptions: TransactionOptions = {
+        gasLimit: GIVE_FEEDBACK_GAS_LIMIT,
+        ...txOptions,
+      };
       txHash = await this.chainClient.writeContract({
         address: this.reputationRegistryAddress,
         abi: REPUTATION_REGISTRY_ABI,
@@ -224,7 +228,7 @@ export class FeedbackManager {
           feedbackUri,
           feedbackHash,
         ],
-        options: txOptions,
+        options: resolvedTxOptions,
       });
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : String(error);

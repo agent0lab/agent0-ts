@@ -494,6 +494,13 @@ export const DEFAULT_REGISTRIES: Record<ChainId, Record<string, string>> = {
     REPUTATION: '0x8004BAa17C55a88189AE136b182e5fdA19dE9b63',
     // VALIDATION: indexing currently disabled in subgraph; set when deployed/enabled
   },
+  143: {
+    // Monad Mainnet
+    // (Deployed contracts currently share the same addresses as Ethereum Mainnet)
+    IDENTITY: '0x8004A169FB4a3325136EB29fA0ceB6D2e539a432',
+    REPUTATION: '0x8004BAa17C55a88189AE136b182e5fdA19dE9b63',
+    // VALIDATION: indexing currently disabled in subgraph; set when deployed/enabled
+  },
   11155111: {
     // Ethereum Sepolia
     // Aligned with Python SDK (agent0-py) defaults
@@ -531,6 +538,7 @@ export const DEFAULT_SUBGRAPH_URLS: Record<ChainId, string> = {
 export const DEFAULT_RPC_URLS: Record<number, string> = {
   1: 'https://eth.llamarpc.com',
   137: 'https://polygon-rpc.com',
+  143: 'https://rpc.monad.xyz',
   8453: 'https://mainnet.base.org',
   84532: 'https://base-sepolia.drpc.org',
   11155111: 'https://rpc.sepolia.org',
